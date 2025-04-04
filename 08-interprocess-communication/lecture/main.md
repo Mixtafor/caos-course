@@ -17,6 +17,27 @@ img[alt$=">"] {
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 0.5rem;
 }
+.flex-column {
+    display: flex;
+    flex-direction: column;
+}
+.align-center {
+    align-items: center;
+}
+.justify-center {
+    justify-content: center;
+}
+.columns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+section {
+    padding-bottom: 0;
+    padding-top: 0;
+    padding-left: 50px;
+    padding-right: 50px;
+}
 </style>
 
 # Синхронизация и межпроцессное взаимодействие, ч. 2
@@ -342,7 +363,7 @@ int sigreturn(...);
 * `execve` сохраняет **только** маску сигналов
 
 ---
-# Почему сигналы — это плохо?
+# Почему использовать сигналы сложно?
 * Почти невозможно обработать сигналы без race condition'ов
 * Обработчики сигналов могут вызываться во время работы других обработчиков
 * Посылка нескольких сигналов может привести к посылке только одного
@@ -350,7 +371,7 @@ int sigreturn(...);
 
 ---
 
-# Почему сигналы — это плохо?
+# Почему использовать сигналы сложно?
 Если в процессе несколько тредов, какой из них получит сигнал?
 ```
 ...

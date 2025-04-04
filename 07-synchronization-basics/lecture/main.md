@@ -17,6 +17,22 @@ img[alt$=">"] {
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 0.5rem;
 }
+.flex-column {
+    display: flex;
+    flex-direction: column;
+}
+.align-center {
+    align-items: center;
+}
+.justify-center {
+    justify-content: center;
+}
+section {
+    padding-bottom: 0;
+    padding-top: 0;
+    padding-left: 50px;
+    padding-right: 50px;
+}
 </style>
 
 # Синхронизация и межпроцессное взаимодействие, ч. 1
@@ -222,13 +238,14 @@ void spin_unlock(spinlock_t* lock) {
 ```c
 void withdraw(bank_acc_t* acc, int amount) {
     spin_lock(&acc->lock);
-
+    if (acc->balance < amount) {
+        spin_unlock(&acc->lock);
+        return;
+    }
     int b = acc->balance;
     b += amount;
     acc->balance = b;
-
     spin_unlock(&acc->lock);
-    // ...
 }
 
 int main() {
@@ -262,11 +279,13 @@ int main() {
 ```c
 void withdraw(bank_acc_t* acc, int amount) {
     spin_lock(&acc->lock);
-
+    if (acc->balance < amount) {
+        spin_unlock(&acc->lock);
+        return;
+    }
     int b = acc->balance;
     b += amount;
     acc->balance = b;
-
     spin_unlock(&acc->lock);
     // ...
 }
@@ -301,6 +320,8 @@ void transfer(bank_acc_t* a, bank_acc_t* b, int amount) {
     spin_lock(&a->lock);
     spin_lock(&b->lock);
 
+    // ...
+
     a->balance -= amount;
     b->balance += amount;
 
@@ -311,8 +332,6 @@ void transfer(bank_acc_t* a, bank_acc_t* b, int amount) {
 int main() {
     thread1 { transfer(x, y, 1000) }
     thread2 { transfer(y, x, 1000) }
-
-    // ???
 }
 ```
 
@@ -436,7 +455,7 @@ int main() {
 ```c
 fn_t dequeue(queue_t* q) {
     if (queue_empty(q)) {
-        fall_sleep();
+        sleep_until_wakeup();
     }
 
     pthread_mutex_lock(&q->mutex);
@@ -476,7 +495,7 @@ T1 навсегда заблокируется, хотя в очереди ес�
 ```c
 fn_t dequeue(queue_t* q) {
     if (queue_empty(q)) {
-        fall_sleep();
+        sleep_until_wakeup();
     }
 
     pthread_mutex_lock(&q->mutex);
@@ -608,7 +627,7 @@ void enqueue(queue_t* q, fn_t fn) {
 <div>
 
 * Процессы и мьютексы не «дружат» между собой
-* Если потоко зависнет с залоченным мьютексом (например, major page fault), все остальные потоки его будут ждать
+* Если поток зависнет с залоченным мьютексом (например, major page fault), все остальные потоки его будут ждать
 * Если процесс будет убит во время критической секции, все остальные процессы зависнут на взятии мьютекса
 
 </div>
@@ -692,6 +711,18 @@ void pop(stack_t* st, node_t* n) {
 
 <div class="columns">
 <div>
+
+```c
+void pop(stack_t* st, node_t* n) {
+    node_t* top = st->top;
+    while (top != NULL) {
+        if (atomic_cas(&st->top, &top, top->next)) {
+            break;
+        }
+    }
+    // ...
+}
+```
 
 ```c
 T1: начинает pop()
@@ -781,3 +812,4 @@ T1: st->top == B
 
 
 # Þakka þér fyrir!
+<span style="color: #ccc; font-size: 20px">«Спасибо» на исландском языке</span>

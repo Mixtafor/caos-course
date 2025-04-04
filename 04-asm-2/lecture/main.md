@@ -375,4 +375,5 @@ leaf:
 
 ---
 
-# На этом всё! Вопросы?
+# Gracias!
+<span style="color: #ccc; font-size: 20px">«Спасибо» на испанском языке</span>

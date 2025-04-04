@@ -532,3 +532,4 @@ ret
 ---
 
 # Merci!
+<span style="color: #ccc; font-size: 20px">«Спасибо» на французском языке</span>
