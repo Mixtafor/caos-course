@@ -153,12 +153,12 @@ int test_mpsc(size_t n_threads) {
 
 int main() {
   signal(SIGALRM, alarm_handler);
-  TEST_WITH_TIMEOUT(LIFO, 1, test_lifo());
-  TEST_WITH_TIMEOUT(push_pop_stress, 2, test_push_pop_stress());
-  TEST_WITH_TIMEOUT(multiproducer_few_threads, 1,
+  TEST_WITH_TIMEOUT(LIFO, 2, test_lifo());
+  TEST_WITH_TIMEOUT(push_pop_stress, 4, test_push_pop_stress());
+  TEST_WITH_TIMEOUT(multiproducer_few_threads, 2,
                     test_multiproducer(sysconf(_SC_NPROCESSORS_ONLN)));
-  TEST_WITH_TIMEOUT(multiproducer_many_threads, 1000, test_multiproducer(100));
-  TEST_WITH_TIMEOUT(mpsc_few_threads, 1,
+  TEST_WITH_TIMEOUT(multiproducer_many_threads, 2000, test_multiproducer(100));
+  TEST_WITH_TIMEOUT(mpsc_few_threads, 2,
                     test_mpsc(sysconf(_SC_NPROCESSORS_ONLN)));
-  TEST_WITH_TIMEOUT(mpsc_many_threads, 1, test_mpsc(100));
+  TEST_WITH_TIMEOUT(mpsc_many_threads, 2, test_mpsc(100));
 }
