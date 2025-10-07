@@ -19,8 +19,6 @@ grade:
       when: on_success
     - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
       when: on_success
-    - if: $CI_COMMIT_BRANCH != $CI_DEFAULT_BRANCH
-      when: manual
     - when: on_success
   script:
     - cd /opt/mipt-os-basic/
