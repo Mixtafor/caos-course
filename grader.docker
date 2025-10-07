@@ -1,0 +1,5 @@
+FROM docker.gitlab.carzil.ru/mipt-os-basic/public-images/base-image:latest
+
+COPY . /opt/mipt-os-basic
+RUN cp /opt/mipt-os-basic/.gitlab-ci.yml /opt/mipt-os-basic/.grader-ci.yml
+RUN chmod -R 770 /opt/mipt-os-basic
