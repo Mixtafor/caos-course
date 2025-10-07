@@ -22,5 +22,5 @@ grade:
     - when: on_success
   script:
     - cd /opt/mipt-os-basic/
-    - python3 -m checker grade
+    - python3 -m checker grade "$CI_PROJECT_DIR" .
   timeout: 10 minutes
