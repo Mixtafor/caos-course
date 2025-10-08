@@ -16,7 +16,7 @@ ssh-keygen -t rsa -b 4096
 ## Клонирование репозитория
 После добавление SSH-ключа можно попробовать склонировать репозиторий:
 ```
-git clone git@gitlab.carzil.ru:mipt-os-basic-2024-autumn/<ваш ник>.git
+git clone git@gitlab.carzil.ru:mipt-os-basic-2025-autumn/<ваш ник>.git
 ```
 Клон будет создан в текущей директории и будет называться `<ваш ник>`.
 
