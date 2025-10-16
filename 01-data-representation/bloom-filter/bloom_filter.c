@@ -5,14 +5,14 @@
 uint64_t my_pow(uint64_t base, uint64_t modulus, uint64_t degree) {
   uint64_t res = 1;
   for (uint64_t i = 0; i < degree; ++i) {
-    res = (res * degree) % modulus;
+    res = (res * base) % modulus;
   }
   return res;
 }
 
 uint64_t calc_hash(const char* str, uint64_t modulus, uint64_t seed) {
   uint64_t hash = 0;
-  uint64_t base = 1024;
+  uint64_t base = 17;
 
   for (uint64_t i = 0; str[i] != '\0'; ++i) {
     hash += (((uint64_t)str[i] + 1) * (my_pow(base, modulus, i))) % modulus;
