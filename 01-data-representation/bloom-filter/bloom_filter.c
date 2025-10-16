@@ -28,7 +28,7 @@ void bloom_init(struct BloomFilter* bloom_filter, uint64_t set_size, hash_fn_t h
   bloom_filter->set_size = set_size;
   bloom_filter->hash_fn = hash_fn;
   bloom_filter->hash_fn_count = hash_fn_count;
-  bloom_filter->set = malloc(ceil(set_size / 64));
+  bloom_filter->set = calloc(ceil(set_size / 64), sizeof(uint64_t));
 }
 
 void bloom_destroy(struct BloomFilter* bloom_filter) {
