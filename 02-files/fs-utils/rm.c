@@ -17,7 +17,7 @@ void throw_err(int fd) {
 void del_file(const char* file_path, bool is_rec) {
   int fd = open(file_path, O_RDONLY);
   if (fd == -1) {
-    if (errno == ENOENT) { return; }
+    //if (errno == ENOENT) { return; }
     _exit(1);
   }
   struct stat st;
