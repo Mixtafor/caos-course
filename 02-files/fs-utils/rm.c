@@ -15,11 +15,6 @@ void throw_err(int fd) {
 }
 
 void del_file(const char* file_path, bool is_rec) {
-//  int fd = open(file_path, O_RDONLY);
-//  if (fd == -1) {
-//    //if (errno == ENOENT) { return; }
-//    _exit(1);
-//  }
   struct stat st;
   lstat(file_path, &st);
   if (S_ISDIR(st.st_mode) && !is_rec) { _exit(1); }
