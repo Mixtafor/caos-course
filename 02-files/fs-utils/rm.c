@@ -15,24 +15,23 @@ void throw_err(int fd) {
 }
 
 void del_file(const char* file_path, bool is_rec) {
-  int fd = open(file_path, O_RDONLY);
-  if (fd == -1) {
-    //if (errno == ENOENT) { return; }
-    _exit(1);
-  }
+//  int fd = open(file_path, O_RDONLY);
+//  if (fd == -1) {
+//    //if (errno == ENOENT) { return; }
+//    _exit(1);
+//  }
   struct stat st;
-  fstat(fd, &st);
-  if (S_ISDIR(st.st_mode) && !is_rec) { throw_err(fd); }
+  lstat(file_path, &st);
+  if (S_ISDIR(st.st_mode) && !is_rec) { _exit(1); }
 
   if (!S_ISDIR(st.st_mode)) {
     int is_ok = unlink(file_path);
-    if (is_ok == -1) { throw_err(fd); }
-    close(fd);
+    if (is_ok == -1) { _exit(1); }
     return;
   }
 
   DIR* dir = opendir(file_path);
-  if (dir == NULL) { throw_err(fd); }
+  if (dir == NULL) { _exit(1); }
   struct dirent* entry;
   while ((entry = readdir(dir)) != NULL) {
     if (strcmp(entry->d_name, ".") == 0 || strcmp(entry->d_name, "..") == 0) { continue; }
@@ -45,9 +44,7 @@ void del_file(const char* file_path, bool is_rec) {
   }
   closedir(dir);
   int is_rm = rmdir(file_path);
-  if (is_rm == -1) { throw_err(fd); }
-
-  close(fd);
+  if (is_rm == -1) { _exit(1); }
 }
 
 
