@@ -6,7 +6,6 @@
 #include <stdint.h>
 
 typedef struct {
-    // TODO: add necessary members
     int fd;
 } utf8_file_t;
 

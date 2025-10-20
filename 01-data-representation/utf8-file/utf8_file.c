@@ -49,17 +49,14 @@ int utf8_write(utf8_file_t* f, const uint32_t* str, size_t count) {
   for (size_t i = 0; i < count; ++i) {
     unsigned char buffer[6] = {0, 0, 0, 0, 0, 0};
     uint32_t code = str[i];
-    ////fprintf(stderr, "[WRITE] cp=%u (0x%X)\n", code, code);
     int len = val_to_len(code);
-    ////fprintf(stderr, "[WRITE] len=%d\n", len);
     if (len == -1) {
       errno = EILSEQ;
       return -1;
     }
 
     for (size_t j = 1; j < len; ++j) {
-      //unsigned char sym = code & ~CONT_MASK;
-      unsigned char sym = (unsigned char)(code & 0x3F);
+      unsigned char sym = code & ~CONT_MASK;
       sym |= CONT_EXPECT;
       code >>= 6;
       buffer[6 - j] = sym;
@@ -69,10 +66,7 @@ int utf8_write(utf8_file_t* f, const uint32_t* str, size_t count) {
     buffer[6 - len] = first_byte_char;
 
     for (int j = 6 - len; j < 6; ++j) {
-      ////fprintf(stderr, "[WRITE] bytes:");
       int err = write_byte(f->fd, &buffer[j]);
-      //fprintf(stderr, " %02X", buffer[j]);
-      //fprintf(stderr, "\n");
       if (err <= 0) return err;
     }
     ++write_syms;
@@ -85,7 +79,6 @@ int utf8_read(utf8_file_t* f, uint32_t* res, size_t count) {
   for (size_t i = 0; i < count; ++i) {
     unsigned char first_byte_char;
     int err = read_byte(f->fd, &first_byte_char);
-    //fprintf(stderr, "[READ] b0=%02X, err=%d\n", first_byte_char, err);
     if (err == 0) {
       return (read_syms == 0) ? 0 : read_syms;
     }
@@ -99,16 +92,13 @@ int utf8_read(utf8_file_t* f, uint32_t* res, size_t count) {
     for (size_t idx = 0; idx < 6; ++idx) {
       if ((first_byte_char & masks[idx]) == prefixes[idx]) {
         len = idx + 1;
-        value = (unsigned char)(first_byte_char & (unsigned char)~masks[idx]);
+        value = first_byte_char & ~masks[idx];
         break;
       }
     }
 
-    //fprintf(stderr, "[READ] head: len=%zu, init_val=%u (0x%X)\n", len, value, value);
 
     if (len == 0) {
-      //fprintf(stderr, "[READ][ERR] bad head byte %02X -> EILSEQ\n", first_byte_char);
-
       errno = EILSEQ;
       return -1;
     }
@@ -118,16 +108,11 @@ int utf8_read(utf8_file_t* f, uint32_t* res, size_t count) {
         errno = EILSEQ;
         return -1;
       }
-
-      //fprintf(stderr, "[READ] cont[%zu]=%02X, acc_val=%u (0x%X)\n",
-              //(size_t)_, next_byte_char, value, value);
-
       if ((next_byte_char & CONT_MASK) != CONT_EXPECT) {
         errno = EILSEQ;
         return -1;
       }
-      //value = (value << 6) | (next_byte_char & ~CONT_MASK);
-      value = (value << 6) | (next_byte_char & 0x3F);
+      value = (value << 6) | (next_byte_char & ~CONT_MASK);
     }
 
     res[i] = value;
