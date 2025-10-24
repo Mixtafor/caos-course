@@ -41,7 +41,8 @@ void test_set(storage_t* storage) {
 
     actual_version = storage_set(storage, SAMPLE_KEY, SAMPLE_VALUE);
     expected_version = 2;
-
+    fprintf(stderr, "actual_version - %ld", actual_version);
+    fprintf(stderr, "expected_version - %ld", expected_version);
     assert(actual_version == expected_version && "Version number must be incremented after each set!");
 }
 
@@ -237,6 +238,6 @@ int main(int argc, char* argv[]) {
     }
 
     test_cleanup();
-
+    //printf("GOOD");
     return 0;
 }

@@ -1,11 +1,15 @@
 #ifndef STORAGE_H
 #define STORAGE_H
 
+
 #include <inttypes.h>
 
 static const uint64_t MAX_KEY_SIZE = 4096;
 static const uint64_t MAX_VALUE_SIZE = 4096;
 static const uint64_t SUBDIR_NAME_SIZE = 2;
+
+#define LATEST_VER 0
+#define EMPTY_FILE 0
 
 typedef struct storage {
     char* root_path;
