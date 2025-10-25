@@ -6,4 +6,7 @@ simple: test_simple/test_simple.c longest_inc_subseq.s
 test_simple: input_simple/input.txt input_simple/input_answers.txt simple
 	qemu-aarch64 -L /usr/aarch64-linux-gnu ./simple
 
-.PHONY: all test_simple
+clean:
+	rm -f simple
+
+.PHONY: all test_simple clean

@@ -6,4 +6,7 @@ simple: test_simple/test_simple.c add_scanf.s
 test_simple: input_simple/input_simple_scan.txt input_simple/input_simple.txt simple
 	./simple
 
-.PHONY: all test_simple
+clean:
+	rm -f simple
+
+.PHONY: all test_simple clean

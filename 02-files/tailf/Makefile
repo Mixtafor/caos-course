@@ -6,4 +6,7 @@ tailf: tailf.c Makefile
 test_tailf: tailf
 	timeout 1s python3 -u test_tailf.py ./tailf
 
-.PHONY: all test_tailf
+clean:
+	rm -f tailf
+
+.PHONY: all test_tailf clean

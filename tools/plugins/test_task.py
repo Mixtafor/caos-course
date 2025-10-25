@@ -35,7 +35,7 @@ class RunPytestPlugin(RunScriptPlugin):
 
         run_script_args = RunScriptPlugin.Args(
             origin=args.cwd,
-            script="make",
+            script="make clean; make",
         )
         result = super()._run(run_script_args, verbose=verbose)
 

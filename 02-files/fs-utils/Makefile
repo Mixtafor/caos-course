@@ -12,4 +12,7 @@ test_mkdir: mkdir
 mkdir: mkdir.c Makefile
 	gcc mkdir.c -I. -Wall -Werror -O3 -fno-omit-frame-pointer -o $@
 
-.PHONY: all test_rm test_mkdir
+clean:
+	rm -f rm mkdir
+
+.PHONY: all test_rm test_mkdir clean

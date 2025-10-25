@@ -6,4 +6,7 @@ simple: test_simple/test_simple.c add.s
 test_simple: input_simple/input_simple.txt simple
 	qemu-aarch64 -L /usr/aarch64-linux-gnu ./simple
 
-.PHONY: all test_simple
+clean:
+	rm -f simple
+
+.PHONY: all test_simple clean

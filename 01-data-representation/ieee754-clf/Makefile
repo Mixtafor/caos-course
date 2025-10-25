@@ -6,4 +6,7 @@ test_ieee754_clf: main.c ieee754_clf.c ieee754_clf.h Makefile
 run: test_ieee754_clf
 	./test_ieee754_clf
 
-.PHONY: run
+clean:
+	rm -f test_ieee754_clf
+
+.PHONY: run clean

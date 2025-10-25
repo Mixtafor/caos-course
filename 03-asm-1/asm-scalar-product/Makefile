@@ -6,4 +6,7 @@ tester:
 run: tester
 	python3 test.py
 
-.PHONY: run
+clean:
+	rm -f main
+
+.PHONY: run clean

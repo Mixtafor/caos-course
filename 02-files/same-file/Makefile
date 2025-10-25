@@ -4,4 +4,7 @@ run: same_file
 same_file: Makefile main.c
 	gcc -Wall -Werror main.c -o $@
 
-.PHONY: run
+clean:
+	rm -f same_file
+
+.PHONY: run clean

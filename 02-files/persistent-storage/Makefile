@@ -27,4 +27,7 @@ run: tester
 
 	rm -rf unit_root persistence_root stress_root count tester
 
-.PHONY: run
+clean:
+	rm -f tester
+
+.PHONY: run clean

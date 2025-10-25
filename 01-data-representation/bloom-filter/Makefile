@@ -6,4 +6,7 @@ tester: tester.c bloom_filter.c bloom_filter.h
 run: tester
 	./tester
 
-.PHONY: run
+clean:
+	rm -f tester
+
+.PHONY: run clean

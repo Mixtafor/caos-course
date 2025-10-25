@@ -6,4 +6,7 @@ minigrep: minigrep.c Makefile
 test_minigrep: minigrep
 	python3 -u test_minigrep.py ./minigrep
 
-.PHONY: all test_minigrep
+clean:
+	rm -f minigrep
+
+.PHONY: all test_minigrep clean

@@ -6,4 +6,7 @@ simple_tests:
 	./main && \
 	rm main
 
-.PHONY: all simple_tests
+clean:
+	rm -f main
+
+.PHONY: all simple_tests clean

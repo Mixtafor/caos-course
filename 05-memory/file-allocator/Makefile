@@ -23,7 +23,10 @@ run: tester
 	# ===========================================
 
 	./tester
-	
+
 	rm -f tester storage count
 
-.PHONY: run
+clean:
+	rm -f tester
+
+.PHONY: run clean
