@@ -44,18 +44,12 @@ struct ListNode* read_linked_list(const char *filepath) {
 
   int32_t start_num = 0;
 
-//  int err_ret = read(fd, &start_num, 4);
-//  if (err_ret != 4)  {close(fd); _exit(1); }
   memcpy(&start_num, data, 4);
   file_off += 4;
   while (true) {
-//    err_ret = read(fd, country_code, 2);
-//    if (err_ret != 2) {close(fd); _exit(1); }
     memcpy(country_code, data + file_off, 2);
     file_off += 2;
 
-//    err_ret = read(fd, &part_number, 4);
-//    if (err_ret != 4) {close(fd); _exit(1); }
     memcpy(&part_number, data + file_off, 4);
     file_off += 4;
 
@@ -76,9 +70,6 @@ struct ListNode* read_linked_list(const char *filepath) {
     if (start_num == -1) {
       break;
     }
-    //lseek(fd, start_num, SEEK_SET);
-//    err_ret = read(fd, &start_num, 4);
-//    if (err_ret != 4) {close(fd); _exit(1); }
     file_off = start_num;
     memcpy(&start_num, data + file_off, 4);
     file_off += 4;
