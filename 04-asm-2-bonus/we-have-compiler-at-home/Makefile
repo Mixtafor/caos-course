@@ -1,7 +1,7 @@
-COMPILER=arm-linux-gnueabi-gcc
-CXXCOMPILER=arm-linux-gnueabi-g++
+COMPILER=arm-linux-gnueabihf-gcc
+CXXCOMPILER=arm-linux-gnueabihf-g++
 QEMU=qemu-arm
-SYSROOT=/usr/arm-linux-gnueabi/
+SYSROOT=/usr/arm-linux-gnueabihf/libc/
 GDB_PORT=4321
 
 all: test_simple
@@ -23,13 +23,13 @@ test_simple: test
 	$(QEMU) -L $(SYSROOT) test
 
 test: test_simple.o compiler.o
-	$(COMPILER) test_simple.o compiler.o -o test
+	$(COMPILER) $$(ls *.cpp 1>/dev/null 2>&1 && echo '-lstdc++' || :) test_simple.o compiler.o -o test
 
 %.o: %.c
 	$(COMPILER) $(FLAGS) -c $< -o $@
 
 %.o: %.cpp
-	$(COMPILER) $(FLAGS) -c $< -o $@
+	$(CXXCOMPILER) $(FLAGS) -c $< -o $@
 
 clean:
 	rm *.o test eval-expression
