@@ -136,7 +136,6 @@ int main() {
     test_release();
 
     test_scenario();
-    fprintf(stderr, "COOOOOL\n");
 
     return 0;
 }

@@ -1,11 +1,9 @@
-#include <stdio.h>
 #include <sys/mman.h>
 #include <unistd.h>
 #include <string.h>
 #include <sys/stat.h>
 #include <fcntl.h>
 #include <dirent.h>
-#include <stdbool.h>
 #include <errno.h>
 #include <stdlib.h>
 
@@ -61,16 +59,6 @@ void falloc_init(file_allocator_t* allocator, const char* filepath, uint64_t all
   size_t mask_bytes = words * sizeof(uint64_t);
   uint64_t total_size = allowed_page_count * PAGE_SIZE + mask_bytes;
 
-//  if (!is_file_exists) {
-//    int is_ok = ftruncate(fd, allowed_page_count * PAGE_SIZE);
-//    if (is_ok == -1) {
-//      close(fd);
-//      exit(1);
-//    }
-//  } else if (st.st_size != allowed_page_count * PAGE_SIZE) {
-//    close(fd);
-//    exit(1);
-//  }
   int is_ok = ftruncate(fd, total_size);
   if (is_ok == -1) {
     close(fd);
@@ -85,18 +73,6 @@ void falloc_init(file_allocator_t* allocator, const char* filepath, uint64_t all
     exit(1);
   }
 
-//  char path[] = "/tmp/pagemaskXXXXXX";
-//  int tmp_fd = mkstemp(path);
-//  if (tmp_fd == -1) {
-//    close(fd);
-//    exit(1);
-//  }
-//
-//  if (ftruncate(tmp_fd, words * sizeof(uint64_t)) == -1) {
-//    close(tmp_fd);
-//    close(fd);
-//    exit(1);
-//  }
   allocator->page_mask = mmap(NULL, mask_bytes, PROT_READ | PROT_WRITE,
                               MAP_SHARED, fd, allowed_page_count * PAGE_SIZE);
   if (allocator->page_mask == MAP_FAILED) {
@@ -106,11 +82,6 @@ void falloc_init(file_allocator_t* allocator, const char* filepath, uint64_t all
 
   allocator->fd = fd;
   allocator->base_addr = mem;
-//  allocator->curr_page_count = 0;
-//
-//  for (size_t i = 0; i < words; ++i) {
-//    allocator->page_mask[i] = 0;
-//  }
 
   if (!is_file_exists) {
     for (size_t i = 0; i < words; ++i) {
