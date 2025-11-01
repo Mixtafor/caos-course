@@ -4,7 +4,7 @@
 #include <unistd.h>
 #include <string.h>
 #include <sys/stat.h>
-#include <libc.h>
+#include <fcntl.h>
 #include <dirent.h>
 
 char* substr(const char* src, int start, int length) {
