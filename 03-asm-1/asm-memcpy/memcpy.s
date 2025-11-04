@@ -4,8 +4,7 @@
   .global my_memcpy
 
 my_memcpy:
-
-    mov rax, rdx
+    mov eax, edx
     xor rdx, rdx
     mov rcx, 8
     idiv rcx
