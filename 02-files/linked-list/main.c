@@ -1,5 +1,6 @@
 #include <stdlib.h>
 #include <stdio.h>
+#include <errno.h>
 
 #include "linked_list.h"
 
@@ -29,6 +30,7 @@ int main(int argc, const char **argv) {
     }
 
     struct ListNode *ll = read_linked_list(argv[1]);
+    if (errno == 44) { return -1; }
 
     print_then_free_ll(ll);
 
