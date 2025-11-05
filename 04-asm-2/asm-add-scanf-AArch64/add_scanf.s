@@ -21,7 +21,7 @@ add_scanf:
 
     bl scanf
 
-    ldr x1, sp
+    ldr x1, [sp]
     ldr x2, [sp, #8]
     add x0, x1, x2
     add sp, sp, #16
