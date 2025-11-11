@@ -252,23 +252,23 @@ Suite* Suite::construct() {
     return suite;
 }
 Suite* Suite::mul() {
-    static auto suite = Suite::add_suite(2, "mul", "Multiply", 100);
+    static auto suite = Suite::add_suite(2, "mul", "Multiply", 75);
     return suite;
 }
 Suite* Suite::prev_next() {
-    static auto suite = Suite::add_suite(3, "prev_next", "Previous / Next", 100);
+    static auto suite = Suite::add_suite(3, "prev_next", "Previous / Next", 50);
     return suite;
 }
 Suite* Suite::add() {
-    static auto suite = Suite::add_suite(4, "add", "Addition", 150);
+    static auto suite = Suite::add_suite(4, "add", "Addition", 75);
     return suite;
 }
 Suite* Suite::div() {
-    static auto suite = Suite::add_suite(5, "div", "Division", 150);
+    static auto suite = Suite::add_suite(5, "div", "Division", 75);
     return suite;
 }
 Suite* Suite::string() {
-    static auto suite = Suite::add_suite(6, "string", "Parsing / Serializing", 250);
+    static auto suite = Suite::add_suite(6, "string", "Parsing / Serializing", 125);
     return suite;
 }
 
