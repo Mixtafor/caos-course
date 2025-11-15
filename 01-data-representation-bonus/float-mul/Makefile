@@ -5,12 +5,11 @@ default: test-stage-1
 # Make sure to run make clean afterwards.
 OPTIMIZE_LEVEL = -O0
 
-SOL_DIR = solution
 DIR = $(shell pwd)
 CXX = g++
 CC = gcc
-CXX_FLAGS = $(CFLAGS) -fsanitize=address -std=c++20 -I$(DIR)/$(SOL_DIR) -g $(OPTIMIZE_LEVEL)
-CC_FLAGS = $(CFLAGS) -fsanitize=address -I$(DIR)/$(SOL_DIR) -g $(OPTIMIZE_LEVEL)
+CXX_FLAGS = $(CFLAGS) -fsanitize=address -std=c++20 -I$(DIR)/ -g $(OPTIMIZE_LEVEL)
+CC_FLAGS = $(CFLAGS) -fsanitize=address -I$(DIR)/ -g $(OPTIMIZE_LEVEL)
 BUILD_DIR = ./build
 BIN = tester
 
@@ -50,16 +49,16 @@ test-all: $(BUILD_DIR)/$(BIN)
 	$(BUILD_DIR)/$(BIN)
 
 test-stage-1: $(BUILD_DIR)/$(BIN)
-	$(BUILD_DIR)/$(BIN) system_audit construct mul # prev_next add div string
+	$(BUILD_DIR)/$(BIN) system_audit construct mul
 
 test-stage-2: $(BUILD_DIR)/$(BIN)
-	$(BUILD_DIR)/$(BIN) system_audit construct mul prev_next # add div string
+	$(BUILD_DIR)/$(BIN) system_audit construct mul prev_next
 
 test-stage-3: $(BUILD_DIR)/$(BIN)
-	$(BUILD_DIR)/$(BIN) system_audit construct mul prev_next add # div string
+	$(BUILD_DIR)/$(BIN) system_audit construct mul prev_next add
 
 test-stage-4: $(BUILD_DIR)/$(BIN)
-	$(BUILD_DIR)/$(BIN) system_audit construct mul prev_next add div # string
+	$(BUILD_DIR)/$(BIN) system_audit construct mul prev_next add div
 
 test-stage-5: $(BUILD_DIR)/$(BIN)
 	$(BUILD_DIR)/$(BIN) system_audit construct mul prev_next add div string
