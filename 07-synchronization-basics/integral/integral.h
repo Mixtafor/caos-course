@@ -144,9 +144,9 @@ void* thread_worker(void* arg) {
                               par_int->tasks[thr_num].right_bound);
 
     //atomic_store(par_int->is_task_ready + thr_num, true);
-    ++par_int->finished_th;
     atomic_store(par_int->th_results + thr_num, result);
     atomic_store(par_int->is_task_load + thr_num, false);
+    ++par_int->finished_th;
   }
 
 
