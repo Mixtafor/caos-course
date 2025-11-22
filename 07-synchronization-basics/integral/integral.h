@@ -29,6 +29,7 @@ typedef struct par_integrator {
     _Atomic(int)* is_task_load;
     //_Atomic(int)* is_task_ready;
     _Atomic(int)* is_thread_dead;
+    _Atomic(int) task_is_finished;
     task_t* tasks;
     pthread_t* threads;
 } par_integrator_t;
@@ -52,8 +53,6 @@ static field_t simpleSimpsonSegment(func_t *fn, field_t a, field_t b) {
   return part;
 }
 
-// рекурсивная часть — адаптивный метод Симпсона
-// epsLocal — это "бюджет" погрешности на этот отрезок
 static field_t adaptivePiece(func_t *fn,
                              field_t a,
                              field_t b,
@@ -61,24 +60,16 @@ static field_t adaptivePiece(func_t *fn,
                              field_t wholeApprox)
 {
   field_t mid = (a + b) * 0.5;
-
-  // считаем более детально: ломаем отрезок на две части
   field_t leftApprox  = simpleSimpsonSegment(fn, a,   mid);
   field_t rightApprox = simpleSimpsonSegment(fn, mid, b);
 
   field_t sumLR = leftApprox + rightApprox;
-
-  // оцениваем, насколько новая оценка отличается от старой
   field_t diff = sumLR - wholeApprox;
-
-  // если локальной точности достаточно, применяем коррекцию
   if (fabs(diff) <= 15.0 * epsLocal) {
-    // это "улучшенная" оценка (Ричардсон)
     field_t fixed = sumLR + diff / 15.0;
     return fixed;
   }
 
-  // если нет — делим допуск пополам на каждый подотрезок
   field_t halfEps = epsLocal * 0.5;
 
   field_t leftBetter  = adaptivePiece(fn, a,   mid, halfEps, leftApprox);
@@ -88,12 +79,9 @@ static field_t adaptivePiece(func_t *fn,
 }
 
 field_t fast_int(func_t *func, field_t left_bound, field_t right_bound) {
-  // базовый случай: интеграл по отрезку нулевой длины
   if (left_bound == right_bound) {
     return 0.0;
   }
-
-  // здесь можно было бы assert, но пока просто обработаем
   field_t sign = 1.0;
   if (left_bound > right_bound) {
     field_t tmp = left_bound;
@@ -101,22 +89,12 @@ field_t fast_int(func_t *func, field_t left_bound, field_t right_bound) {
     right_bound = tmp;
     sign = -1.0;
   }
-
-  // целевая итоговая точность //    5857863651
   const field_t eps = 1e-9;
-
   field_t a = left_bound;
   field_t b = right_bound;
-
-  // первая "грубая" оценка по всему интервалу
   field_t firstApprox = simpleSimpsonSegment(func, a, b);
-
-  // запускаем адаптивную схему, передаем ей весь "бюджет" eps
   field_t integralValue = adaptivePiece(func, a, b, eps, firstApprox);
-
-  // если границы меняли местами, то нужно вернуть знак обратно
   field_t finalResult = integralValue * sign;
-
   return finalResult;
 }
 
@@ -147,6 +125,10 @@ void* thread_worker(void* arg) {
     atomic_store(par_int->th_results + thr_num, result);
     atomic_store(par_int->is_task_load + thr_num, false);
     ++par_int->finished_th;
+    if (par_int->finished_th == par_int->threads_num) {
+      atomic_store(&par_int->task_is_finished, 1);
+      atomic_notify_one(&par_int->task_is_finished);
+    }
   }
 
 
@@ -155,6 +137,7 @@ void* thread_worker(void* arg) {
 int par_integrator_init(par_integrator_t* self, size_t threads_num) {
   self->threads_num = threads_num;
   self->finished_th = 0;
+  self->task_is_finished = 0;
   self->th_results = calloc(threads_num, sizeof(_Atomic(field_t)));
   self->is_task_load = calloc(threads_num, sizeof(_Atomic(int)));
   self->threads = calloc(threads_num, sizeof(pthread_t)); //task_t
@@ -202,14 +185,18 @@ int par_integrator_start_calc(par_integrator_t *self, func_t *func,
 }
 
 int par_integrator_get_result(par_integrator_t *self, field_t *result) {
-
   *result = 0;
-  for (; atomic_load(&self->finished_th) != self->threads_num;) {} // ???
+  //for (; atomic_load(&self->finished_th) != self->threads_num;) {} // ???
+  do {
+    atomic_wait(&self->task_is_finished, 0);
+  } while (!atomic_load(&self->task_is_finished));
+
 
   for (size_t i = 0; i < self->threads_num; ++i) {
     *result += atomic_load(self->th_results + i);
   }
   atomic_store(&self->finished_th, 0);
+  atomic_store(&self->task_is_finished, 0);
 
   return 0;
 }
@@ -234,7 +221,7 @@ int par_integrator_destroy(par_integrator_t *self) {
   task_t* tasks;
   pthread_t* threads;
   */
-
+  self->task_is_finished = 0;
   self->threads_num = 0;
   self->finished_th = 0;
   free(self->th_results); //
