@@ -1,7 +1,7 @@
-COMPILER=arm-linux-gnueabihf-gcc
-CXXCOMPILER=arm-linux-gnueabihf-g++
+COMPILER=arm-linux-gnueabi-gcc
+CXXCOMPILER=arm-linux-gnueabi-g++
 QEMU=qemu-arm
-SYSROOT=/usr/arm-linux-gnueabihf/libc/
+SYSROOT=/usr/arm-linux-gnueabi/
 GDB_PORT=4321
 # семь бед - один ответ...
 C_OR_CXX=$$(ls *.cpp 1>/dev/null 2>&1 && echo ${CXXCOMPILER} || echo ${COMPILER})
