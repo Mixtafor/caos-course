@@ -2,12 +2,13 @@
 
 #include <stdbool.h>
 
+
 #ifdef __cplusplus
 extern "C" {
 #endif
 
 struct Float {
-    // TODO
+    void* internal;
 };
 
 typedef struct Float Float;
