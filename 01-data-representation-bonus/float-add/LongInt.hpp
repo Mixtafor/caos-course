@@ -115,8 +115,7 @@ public:
         *this = other;
     }
 
-    template <typename T>
-    constexpr bool is_same_longint(const LongInt& other) {
+    constexpr bool is_same_longint(const LongInt& other) const {
         return get_digit_count() == other.get_digit_count() && get_signed() == other.get_signed() && get_digit_bitlength() == other.get_digit_bitlength();
     }
 
